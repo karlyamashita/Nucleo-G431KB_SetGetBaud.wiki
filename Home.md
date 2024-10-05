@@ -1,5 +1,8 @@
 Welcome to the Nucleo-G431KB_SetGetBaud wiki!
 
+Note: Even though this was coded for a STM32G431, it should work for other STM32 families as well.
+
+
 This project will show you how to send a messages to the STM32.
 1. When sending a baud rate value, this will actually change the UART baud rate on the fly.
 2. You can send a value to change a variable's value. You can also read back the variable's value.
