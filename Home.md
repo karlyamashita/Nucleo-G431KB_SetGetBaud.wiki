@@ -6,8 +6,8 @@ This project will show you how to send a messages to the STM32.
 3. If you send messages using the wrong baud rate, the FW will try to sync the baud rate.
   
 ### Changing UART baud rate on the fly
-* You can change the baud rate by sending a message to the STM32 with an actual baud rate you want to use. 
-* Once you change the baud rate, you sending device will need to use the same baud rate in order for the STM32 to receive the messages.
+* You can change the baud rate by sending a message to the STM32 with an actual baud rate you want to use. Initially you need to be using the same baud rate.
+* Once you change the baud rate, your sending device will need to use the same baud rate in order for the STM32 to receive the messages.
 * If for some reason the baud rates don't match up, it'll still sync. See next section.
 
 ### Semi Auto Baud rate detection
