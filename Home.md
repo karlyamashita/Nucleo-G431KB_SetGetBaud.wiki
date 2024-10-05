@@ -16,7 +16,13 @@ Some STM32 do not have auto baud rate detection. However, here is a little work 
 * It may take 1-n amount of tries because the FW has to go through each baud rate in the lookup table until it syncs and you get a reply.
 
 ### How does the FW know the baud rate is out of sync?
-* The HAL driver will call HAL_UART_ErrorCallback if it detects an error. It's usually a Framing Error, or a Noise Error. In this callback we try different baud rates from the lookup table and initialize the UART.
+* The HAL driver will call HAL_UART_ErrorCallback if it detects an error. It's usually a Framing Error, or a Noise Error. In this callback we try different baud rates from the lookup table and initialize the UART. Below is the lookup table of the different baud rate to look for.
+```
+uint32_t baudSelection[BAUD_SELECTION_SIZE] = {9600, 14400, 19200, 28800, 57600, 115200, 230400};
+```
+Now there can be different factors, mismatch baud rates, the amount of data bytes being sent, etc.., which could cause **HAL_UART_ErrorCallback** to be called 2-3 times instead of just 1 time. For each time the interrupt is called we increment the baud rate table lookup pointer. This could cause it to skip the intentional baud rate you're looking for. 
+
+To fix this issue, I've added a timer to wait 100ms before it increments the index pointer. When **BaudRateSet** is called multiple times, before the timercallback changes the index pointer, it's passing the same baud rate argument. This will keep the index pointer in sequence to avoid skipping a baud rate in the lookup table.
 
 ### How do we know if the STM32 and other Device's baud rate is in sync?
 * You keep sending a message to get the baud rate until you get a valid reply. The valid reply will show you the baud rate it is currently using. 
