@@ -17,7 +17,7 @@ Note: Even though this was coded for a STM32G431, it should work for other STM32
 
 ### Baud rate detection scheme
 Some STM32, like the STM32F4, do not have auto baud rate detection. However, here is a little work around.
-* If you don't know the initial baud rate of the STM32, you can still try and send a message. Once the correct baud rate is found, the message you send will get a reply and will show you the selected baud rate.
+* If you don't know the initial baud rate of the STM32, you can still try and send a message. Once the correct baud rate is found, the message you send, will get a reply. The reply will show you the selected baud rate it was able to parse the message with.
 * It may take 1-n amount of tries because the FW has to go through each baud rate in the lookup table until it syncs and you get a reply.
 
 ### How does the FW know the baud rate is out of sync?
