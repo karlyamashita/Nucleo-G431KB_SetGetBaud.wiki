@@ -26,7 +26,7 @@ To fix this issue, I've added a timer to wait 100ms before it increments the ind
 
 ### How do we know if the STM32 and other Device's baud rate is in sync?
 * You keep sending a message to get the baud rate until you get a valid reply. The valid reply will show you the baud rate it is currently using. 
-* For example. The below output shows some communication from Docklight to STM32. The STM32 is set for 115200 by default. But Docklight is trying to send a message [TX] using 9600 baud rate. The first time Docklight does not get a replay, so the FW changes the baud rate starting with 9600 from the lookup table. Now that the baud rates match, I get reply on the second message [TX]. The reply [RX] shows the baud rate it is currently using.
+* For example. The below output shows some communication from Docklight to STM32. The STM32 is set for 115200 by default. But Docklight is trying to send a message [TX] using 9600 baud rate. The first time Docklight does not get a reply, so the FW changes the baud rate starting with 9600 from the lookup table. Now that the baud rates match, I get reply on the second message [TX]. The reply [RX] shows the baud rate it is currently using.
 ```
 10/5/2024 07:58:15.124 [TX] - get baud<CR><LF>
 
