@@ -1,6 +1,6 @@
 Welcome to the Nucleo-G431KB_SetGetBaud wiki!
 
-Note: Even though this was coded for a STM32G431, it should work for other STM32 families as well.
+Note: Even though this was coded for a STM32G431, it should work for other STM32 families as well. I have not done a lot of regression testing. But I haven't run into any issues where the FW could not detect the unknown baud rate.
 
 
 This project will show you how to send a messages to the STM32.
