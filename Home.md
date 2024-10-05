@@ -8,7 +8,7 @@ Note: Even though this was coded for a STM32G431, it should work for other STM32
 ## This project will show you how to send a messages to the STM32 to change some variable values.
 1. When sending a baud rate value, this will actually change the UART baud rate on the fly.
 2. You can send a value to change a variable's value. You can also read back the variable's value.
-3. If you send messages using the wrong baud rate, the FW will try to sync the baud rate.
+3. If you send messages using the wrong baud rate, the FW will attempt to sync the baud rate.
   
 ### Changing UART baud rate on the fly
 * You can change the baud rate by sending a message to the STM32 with an actual baud rate you want to use. Initially you need to be using the same baud rate.
