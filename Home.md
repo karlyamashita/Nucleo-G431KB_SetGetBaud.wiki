@@ -11,7 +11,7 @@ This project will show you how to send a messages to the STM32.
 * If for some reason the baud rates don't match up, it'll still sync. See next section.
 
 ### Semi Auto Baud rate detection
-Some STM32 do not have auto baud rate detection. However, here is a little work around.
+Some STM32, like the STM32F4, do not have auto baud rate detection. However, here is a little work around.
 * If you don't know the initial baud rate of the STM32, you can still try and send a message. Once the correct baud rate is found, the message you send will get a reply and will show you the selected baud rate.
 * It may take 1-n amount of tries because the FW has to go through each baud rate in the lookup table until it syncs and you get a reply.
 
