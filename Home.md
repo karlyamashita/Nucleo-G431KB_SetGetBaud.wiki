@@ -22,7 +22,7 @@ uint32_t baudSelection[BAUD_SELECTION_SIZE] = {9600, 14400, 19200, 28800, 57600,
 ```
 Now there can be different factors, mismatch baud rates, the amount of data bytes being sent, etc.., which could cause **HAL_UART_ErrorCallback** to be called 2-3 times instead of just 1 time. For each time the interrupt is called we increment the baud rate table lookup pointer. This could cause it to skip the intentional baud rate you're looking for. 
 
-To fix this issue, I've added a timer to wait 100ms before it increments the index pointer. When **BaudRateSet** is called multiple times, before the timercallback changes the index pointer, it's passing the same baud rate argument. This will keep the index pointer in sequence to avoid skipping a baud rate in the lookup table.
+To fix this issue, I've added a timer to wait 100ms before it increments the index pointer. When **BaudRateSet** is called multiple times, before the timercallback changes the index pointer, it's passing the same baud rate argument. This will keep the index pointer in sequence which avoids skipping a baud rate in the lookup table.
 
 ### How do we know if the STM32 and other Device's baud rate is in sync?
 * You keep sending a message to get the baud rate until you get a valid reply. The valid reply will show you the baud rate it is currently using. 
